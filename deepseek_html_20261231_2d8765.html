@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY NEW YEAR নীলাঞ্জনা পাগলি আমার 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Hind Siliguri', 'Nirmala UI', 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at 50% 30%, #2b1055 0%, #0a0a1a 70%);
+    overflow:hidden; color:#fff; text-align:center;
+  }
+  .stars { position:fixed; inset:0; pointer-events:none; }
+  .star {
+    position:absolute; background:#fff; border-radius:50%;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity:0.2; transform:scale(0.8); }
+    50% { opacity:1; transform:scale(1.2); }
+  }
+  .card {
+    position:relative; z-index:2;
+    padding:45px 35px;
+    max-width:620px;
+    width: 90%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius:24px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 60px rgba(255,80,180,0.25);
+    animation: floatIn 1.2s ease;
+  }
+  @keyframes floatIn {
+    from { opacity:0; transform:translateY(40px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  h1 {
+    font-size: 2.1rem;
+    background: linear-gradient(90deg,#ff5eb0,#ffd166,#7cffcb);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:18px;
+    line-height:1.4;
+    font-weight:700;
+  }
+  .msg {
+    font-size:1.35rem;
+    line-height:1.8;
+    color:#f2f2fa;
+    margin-bottom:12px;
+    font-weight:500;
+  }
+  .love {
+    font-size:1.55rem;
+    font-weight:700;
+    color:#ff7eb3;
+    margin-bottom:26px;
+    text-shadow: 0 0 15px rgba(255,94,176,0.5);
+  }
+  .heart {
+    display:inline-block;
+    font-size:2.8rem;
+    animation: beat 1s infinite;
+  }
+  @keyframes beat {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.25); }
+  }
+  .btn {
+    margin-top:10px;
+    padding:14px 34px;
+    font-size:1.05rem; font-weight:700;
+    font-family:inherit;
+    border:none; border-radius:50px;
+    background: linear-gradient(90deg,#ff5eb0,#ffd166);
+    color:#1a1a2e; cursor:pointer;
+    box-shadow: 0 8px 25px rgba(255,94,176,0.4);
+    transition: transform .2s;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.05); }
+  .confetti {
+    position:fixed; width:10px; height:10px;
+    top:-20px; opacity:0.9;
+    animation: fall linear forwards;
+    z-index:1;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="card">
+  <div class="heart">💖</div>
+  <h1>HAPPY NEW YEAR<br>নীলাঞ্জনা পাগলি আমার! 🎉</h1>
+  <p class="msg">এভাবেই সারাজীবন আমার পাশে থেকো 💕</p>
+  <p class="love">আমি তোমাকে অনেক অনেক ভালোবাসি ❤️</p>
+  <button class="btn" onclick="makeConfetti()">এখানে ক্লিক করো 🎉</button>
+</div>
+
+<script>
+const stars = document.getElementById('stars');
+for (let i = 0; i < 90; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 3 + 1;
+  s.style.width = size + 'px';
+  s.style.height = size + 'px';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.animationDelay = Math.random() * 3 + 's';
+  stars.appendChild(s);
+}
+
+function makeConfetti() {
+  const colors = ['#ff5eb0','#ffd166','#7cffcb','#ff8a65','#b388ff','#fff'];
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (Math.random()*2 + 2) + 's';
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
